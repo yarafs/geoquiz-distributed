@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoQuiz</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="card">
+
+    <header class="card-header">
+        <h1>GeoQuiz</h1>
+        <a href="https://github.com/yarafs/geoquiz-distributed">ver código no GitHub</a>
+    </header>
+
+
+    
+    <main>
+
+      <!-- player's name and score -->
+      <div class="player-info">
+        <p>Nome: <span class="field" id="player-name">teste da silva</span></p>
+        <p>Pontos: <span class="field" id="player-score">10000</span></p>
+      </div>
+
+
+
+      <!-- the 10 questions -->
+      <ol class="progress">
+        <li class="progress-item answered"><span>1</span><span>50</span></li>
+        <li class="progress-item answered"><span>2</span><span>50</span></li>
+        <li class="progress-item current"><span>3</span><span>50</span></li>
+        <li class="progress-item"><span>4</span><span>100</span></li>
+        <li class="progress-item"><span>5</span><span>100</span></li>
+        <li class="progress-item"><span>6</span><span>100</span></li>
+        <li class="progress-item"><span>7</span><span>300</span></li>
+        <li class="progress-item"><span>8</span><span>300</span></li>
+        <li class="progress-item"><span>9</span><span>300</span></li>
+        <li class="progress-item"><span>10</span><span>1000</span></li>
+      </ol>
+
+
+
+      <!-- the current question and its options -->
+      <fieldset class="question">
+        <legend class="question-text">Qual é o menor país do mundo em área territorial?</legend>
+
+        <label class="option">
+          <input type="radio" name="answer" value="a">
+          <span>a) Mônaco</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="answer" value="b">
+          <span>b) Malta</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="answer" value="c">
+          <span>c) Vaticano</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="answer" value="d">
+          <span>d) San Marino</span>
+        </label>
+      </fieldset>
+
+
+
+      <!-- help buttons on the left, answer button on the right -->
+      <footer class="actions">
+        <div class="helps">
+          <span class="helps-label">Ajudas:</span>
+          <button type="button" class="help-button">meio a meio</button>
+          <button type="button" class="help-button">pular</button>
+          <button type="button" class="help-button">passe livre</button>
+        </div>
+        <button type="button" class="answer-button">Responder</button>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
