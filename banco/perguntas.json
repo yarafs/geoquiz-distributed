@@ -1,0 +1,434 @@
+[
+  {
+    "nivel": "facil",
+    "enunciado": "Qual é a maior floresta tropical do mundo?",
+    "a": "Floresta do Congo",
+    "b": "Floresta Amazônica",
+    "c": "Floresta de Sumatra",
+    "d": "Floresta de Bornéu",
+    "correta": "b"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual país possui a única bandeira nacional do mundo que não tem formato retangular?",
+    "a": "Butão",
+    "b": "Bangladesh",
+    "c": "Sri Lanka",
+    "d": "Nepal",
+    "correta": "d"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual é o menor país do mundo em área territorial?",
+    "a": "Mônaco",
+    "b": "Malta",
+    "c": "Vaticano",
+    "d": "San Marino",
+    "correta": "c"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual país tem uma folha de bordo vermelha (maple leaf) no centro de sua bandeira?",
+    "a": "Nova Zelândia",
+    "b": "Barbados",
+    "c": "Canadá",
+    "d": "Jamaica",
+    "correta": "c"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual é o maior país do mundo em área territorial?",
+    "a": "China",
+    "b": "Canadá",
+    "c": "Estados Unidos",
+    "d": "Rússia",
+    "correta": "d"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Em qual continente está localizado o Egito?",
+    "a": "Ásia",
+    "b": "América do Sul",
+    "c": "Europa",
+    "d": "África",
+    "correta": "d"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Considerando os 7 continentes, qual é o maior em extensão territorial?",
+    "a": "África",
+    "b": "América do Sul",
+    "c": "Ásia",
+    "d": "Europa",
+    "correta": "c"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual país é conhecido como a \"terra do sol nascente\"?",
+    "a": "China",
+    "b": "Tailândia",
+    "c": "Japão",
+    "d": "Coreia do Sul",
+    "correta": "c"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual oceano separa a América da Europa e da África?",
+    "a": "Oceano Atlântico",
+    "b": "Oceano Índico",
+    "c": "Oceano Pacífico",
+    "d": "Oceano Ártico",
+    "correta": "a"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual ilha do Oceano Pacífico é conhecida por suas enormes estátuas de pedra chamadas moai?",
+    "a": "Fiji",
+    "b": "Ilha de Páscoa",
+    "c": "Havaí",
+    "d": "Ilhas Galápagos",
+    "correta": "b"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual país europeu tem o formato de uma bota?",
+    "a": "Grécia",
+    "b": "Croácia",
+    "c": "Portugal",
+    "d": "Itália",
+    "correta": "d"
+  },
+  {
+    "nivel": "facil",
+    "enunciado": "Qual é o menor estado brasileiro em extensão territorial?",
+    "a": "Sergipe",
+    "b": "Santa Catarina",
+    "c": "Espírito Santo",
+    "d": "Rio de Janeiro",
+    "correta": "a"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual é a capital da Austrália?",
+    "a": "Perth",
+    "b": "Sydney",
+    "c": "Camberra",
+    "d": "Melbourne",
+    "correta": "c"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual país sul-americano tem o holandês como língua oficial?",
+    "a": "Guiana Francesa",
+    "b": "Bolívia",
+    "c": "Guiana",
+    "d": "Suriname",
+    "correta": "d"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual destes países possui um dragão em sua bandeira nacional?",
+    "a": "China",
+    "b": "País de Gales",
+    "c": "Irlanda",
+    "d": "Finlândia",
+    "correta": "b"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual famosa cidade está localizada em dois continentes, Europa e Ásia?",
+    "a": "Cairo",
+    "b": "Istambul",
+    "c": "Moscou",
+    "d": "Atenas",
+    "correta": "b"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual é o oceano mais extenso e profundo do planeta?",
+    "a": "Oceano Atlântico",
+    "b": "Oceano Índico",
+    "c": "Oceano Pacífico",
+    "d": "Oceano Ártico",
+    "correta": "c"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual é a maior ilha do mundo?",
+    "a": "Madagascar",
+    "b": "Bornéu",
+    "c": "Groenlândia",
+    "d": "Nova Guiné",
+    "correta": "c"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual país possui a maior fronteira terrestre com a França?",
+    "a": "Bélgica",
+    "b": "Espanha",
+    "c": "Brasil",
+    "d": "Alemanha",
+    "correta": "c"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual é o maior deserto quente do mundo?",
+    "a": "Deserto do Saara",
+    "b": "Deserto do Atacama",
+    "c": "Deserto do Kalahari",
+    "d": "Deserto de Gobi",
+    "correta": "a"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual linha imaginária divide a Terra nos hemisférios Norte e Sul?",
+    "a": "Meridiano de Greenwich",
+    "b": "Linha do Equador",
+    "c": "Trópico de Câncer",
+    "d": "Trópico de Capricórnio",
+    "correta": "b"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual é o país mais populoso do continente africano?",
+    "a": "Nigéria",
+    "b": "Etiópia",
+    "c": "Egito",
+    "d": "República Democrática do Congo",
+    "correta": "a"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual é a montanha mais alta do mundo, medida a partir do nível do mar?",
+    "a": "Kilimanjaro",
+    "b": "Aconcágua",
+    "c": "Monte Everest",
+    "d": "K2",
+    "correta": "c"
+  },
+  {
+    "nivel": "medio",
+    "enunciado": "Qual país possui a maior população do mundo?",
+    "a": "Estados Unidos",
+    "b": "China",
+    "c": "Índia",
+    "d": "Indonésia",
+    "correta": "c"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual país das Américas possui duas cidades que exercem funções de capital, sendo uma a capital constitucional e outra a sede do governo?",
+    "a": "Peru",
+    "b": "Bolívia",
+    "c": "Equador",
+    "d": "Paraguai",
+    "correta": "b"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual é o maior deserto do mundo em extensão territorial?",
+    "a": "Deserto do Saara",
+    "b": "Deserto de Gobi",
+    "c": "Deserto da Antártida",
+    "d": "Deserto da Arábia",
+    "correta": "c"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual é a capital do Cazaquistão?",
+    "a": "Tashkent",
+    "b": "Bishkek",
+    "c": "Almaty",
+    "d": "Astana",
+    "correta": "d"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual é o único país da África que tem o espanhol como uma de suas línguas oficiais?",
+    "a": "Guiné Equatorial",
+    "b": "Guiné-Bissau",
+    "c": "Cabo Verde",
+    "d": "São Tomé e Príncipe",
+    "correta": "a"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual estreito separa a Europa da África?",
+    "a": "Canal da Mancha",
+    "b": "Canal do Panamá",
+    "c": "Estreito de Gibraltar",
+    "d": "Estreito de Bering",
+    "correta": "c"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual país africano, junto com a Libéria, são considerados os únicos países da África a não serem colonizados por uma potência europeia (sem considerar ocupações militares)?",
+    "a": "Quênia",
+    "b": "Etiópia",
+    "c": "Gana",
+    "d": "Nigéria",
+    "correta": "b"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual é o único país do mundo cortado ao mesmo tempo pela Linha do Equador e pelo Trópico de Capricórnio?",
+    "a": "Brasil",
+    "b": "Austrália",
+    "c": "Indonésia",
+    "d": "Equador",
+    "correta": "a"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual cadeia de montanhas é tradicionalmente considerada uma das divisões naturais entre a Europa e a Ásia?",
+    "a": "Alpes",
+    "b": "Montes Urais",
+    "c": "Cáucaso",
+    "d": "Cárpatos",
+    "correta": "b"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual é o ponto mais baixo da superfície terrestre em terra firme?",
+    "a": "Fossa das Marianas",
+    "b": "Mar Morto",
+    "c": "Depressão de Danakil",
+    "d": "Vale da Morte",
+    "correta": "b"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual é o deserto considerado o mais seco do mundo, onde algumas estações meteorológicas nunca registraram chuva?",
+    "a": "Deserto do Namibe",
+    "b": "Deserto do Saara",
+    "c": "Deserto do Atacama",
+    "d": "Deserto de Gobi",
+    "correta": "c"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual país possui a maior quantidade de pirâmides do mundo?",
+    "a": "Egito",
+    "b": "México",
+    "c": "Sudão",
+    "d": "Peru",
+    "correta": "c"
+  },
+  {
+    "nivel": "dificil",
+    "enunciado": "Qual país, junto com a China, possui o maior número de fronteiras terrestres do mundo, fazendo fronteira com 14 outros países?",
+    "a": "República Democrática do Congo",
+    "b": "Rússia",
+    "c": "Cazaquistão",
+    "d": "Índia",
+    "correta": "b"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual é a dupla de países que compartilha a maior fronteira internacional do mundo?",
+    "a": "Rússia e Cazaquistão",
+    "b": "Canadá e Estados Unidos",
+    "c": "China e Mongólia",
+    "d": "Argentina e Chile",
+    "correta": "b"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual microestado europeu, totalmente cercado pela Itália, alega ter uma das constituições escritas mais antigas do mundo ainda em vigor?",
+    "a": "Mônaco",
+    "b": "Vaticano",
+    "c": "San Marino",
+    "d": "Andorra",
+    "correta": "c"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual é o maior país do mundo sem acesso direto a um oceano?",
+    "a": "Mongólia",
+    "b": "Cazaquistão",
+    "c": "Etiópia",
+    "d": "Bolívia",
+    "correta": "b"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual país possui o maior número de fusos horários do mundo, incluindo territórios ultramarinos?",
+    "a": "China",
+    "b": "Rússia",
+    "c": "Estados Unidos",
+    "d": "França",
+    "correta": "d"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual é o único país do mundo que possui território nos quatro hemisférios (Norte, Sul, Leste e Oeste)?",
+    "a": "Indonésia",
+    "b": "Kiribati",
+    "c": "Equador",
+    "d": "Maldivas",
+    "correta": "b"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual é a capital nacional mais próxima do Polo Sul (mais austral do mundo)?",
+    "a": "Santiago",
+    "b": "Wellington",
+    "c": "Buenos Aires",
+    "d": "Cidade do Cabo",
+    "correta": "b"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual é o ponto mais distante do centro da Terra (maior distância a partir do núcleo terrestre)?",
+    "a": "Monte Everest",
+    "b": "Monte Chimborazo",
+    "c": "K2",
+    "d": "Monte Kilimanjaro",
+    "correta": "b"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual país abriga a maior quantidade de ilhas no mundo (mais de 200.000 ilhas)?",
+    "a": "Indonésia",
+    "b": "Filipinas",
+    "c": "Suécia",
+    "d": "Canadá",
+    "correta": "c"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual é a capital de país independente mais ao norte do mundo?",
+    "a": "Helsinque",
+    "b": "Oslo",
+    "c": "Reykjavík",
+    "d": "Estocolmo",
+    "correta": "c"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual país do mundo possui a maior quantidade de lagos em seu território, superando a soma de todos os outros países juntos?",
+    "a": "Rússia",
+    "b": "Estados Unidos",
+    "c": "Finlândia",
+    "d": "Canadá",
+    "correta": "d"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual país possui a menor densidade populacional do mundo, com menos de 2 habitantes por quilômetro quadrado?",
+    "a": "Botsuana",
+    "b": "Mongólia",
+    "c": "Namíbia",
+    "d": "Islândia",
+    "correta": "b"
+  },
+  {
+    "nivel": "final",
+    "enunciado": "Qual país possui a maior diversidade linguística do mundo, com mais de 800 línguas faladas em seu território?",
+    "a": "Índia",
+    "b": "Indonésia",
+    "c": "Papua-Nova Guiné",
+    "d": "Nigéria",
+    "correta": "c"
+  }
+]
