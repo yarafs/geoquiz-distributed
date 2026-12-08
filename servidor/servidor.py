@@ -12,9 +12,9 @@ from datetime import datetime, timezone
 from flask import Flask, jsonify, request
 
 from banco.criar_banco import conectar, horario_atual
-from config import ESTRUTURA_JOGO, TOTAL_PERGUNTAS, FATOR_BONUS, PONTOS_NIVEL
+from config import ESTRUTURA_JOGO, TOTAL_PERGUNTAS, FATOR_BONUS, PONTOS_NIVEL, PASTA_WEB
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=PASTA_WEB, static_url_path="")
 app.json.ensure_ascii = False
 
 NOME_SERVIDOR = "servidor"
@@ -40,6 +40,10 @@ def ajudas_disponiveis(partida, nivel):
         "passe_livre": not partida["passe_livre_usado"] and nivel != "final",  # não vale para a pergunta final
     }
 
+@app.route("/")
+def pagina_inicial():
+    """Entrega a interface web (web/index.html)"""
+    return app.send_static_file("index.html")
 
 @app.route("/saude")
 def saude():

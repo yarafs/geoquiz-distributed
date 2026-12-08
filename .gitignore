@@ -1,0 +1,15 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Database created when the system runs
+quiz.db
+quiz.db-wal
+quiz.db-shm
+
+# Load balancer log
+logs/
+
+# Virtual environment and secrets
+.venv/
+.env

@@ -12,6 +12,9 @@ BALANCEADOR_HOST = os.environ.get("QUIZ_BALANCEADOR_HOST", "0.0.0.0")
 BALANCEADOR_PORTA = int(os.environ.get("QUIZ_BALANCEADOR_PORTA", 8000))
 ARQUIVO_LOG = Path(os.environ.get("QUIZ_LOG", RAIZ / "logs" / "balanceador.log"))
 
+# Pasta com a interface web (HTML e CSS)
+PASTA_WEB = RAIZ / "web"
+
 # Servidores de aplicação (todos locais, na mesma máquina do balanceador)
 SERVIDOR_PORTA_BASE = int(os.environ.get("QUIZ_SERVIDOR_PORTA_BASE", 5001))
 QTD_SERVIDORES = 3
