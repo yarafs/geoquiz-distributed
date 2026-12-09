@@ -272,3 +272,59 @@ button {
 .answer-button:hover {
   background-color: var(--color-background-hover);
 }
+
+/* ==========================================================================
+   9. Start screen
+   ========================================================================== */
+
+/* Short text explaining the game */
+.start-intro {
+  margin: 24px 0 0;
+  line-height: 1.5;
+}
+
+/* "Nome: ______" written on a line, like a paper exam */
+.start-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-top: 28px;
+}
+
+.field-input {
+  flex: 1 1 200px;
+  max-width: 320px;
+  padding: 4px;
+  border: none;
+  border-bottom: 1px solid var(--color-text);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+}
+
+/* When the player clicks the input, the line gets thicker and blue */
+.field-input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Small grey hint under the input (takes the whole line) */
+.start-hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Buttons: "Ver top 10" on the left, "Começar" on the right */
+.start-actions {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 2px solid var(--color-text);
+}

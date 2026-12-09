@@ -23,69 +23,104 @@
     
     <main>
 
-      <!-- player's name and score -->
-      <div class="player-info">
-        <p>Nome: <span class="field" id="player-name">teste da silva</span></p>
-        <p>Pontos: <span class="field" id="player-score">10000</span></p>
-      </div>
+      <!-- ===== Start screen: the player types a nickname ===== -->
+      <section id="start-screen" class="start">
+        <p class="start-intro">
+          10 perguntas de geografia, das mais fáceis até as mais difíceis. Responda rápido para ganhar bônus. Um erro e o jogo acaba.
+        </p>
+
+        <!-- form: pressing Enter inside the input also submits -->
+        <form id="start-form" class="start-form">
+          <label for="nickname-input">Nome:</label>
+          <input
+            id="nickname-input"
+            class="field-input"
+            type="text"
+            minlength="3"
+            maxlength="20"
+            autocomplete="off"
+            required
+          >
+          <p class="start-hint">de 3 a 20 caracteres</p>
+
+          <div class="start-actions">
+            <button type="button" class="help-button">Ver top 10</button>
+            <button type="submit" class="answer-button">Começar</button>
+          </div>
+        </form>
+      </section>
 
 
 
-      <!-- the 10 questions -->
-      <ol class="progress">
-        <li class="progress-item answered"><span>1</span><span>50</span></li>
-        <li class="progress-item answered"><span>2</span><span>50</span></li>
-        <li class="progress-item current"><span>3</span><span>50</span></li>
-        <li class="progress-item"><span>4</span><span>100</span></li>
-        <li class="progress-item"><span>5</span><span>100</span></li>
-        <li class="progress-item"><span>6</span><span>100</span></li>
-        <li class="progress-item"><span>7</span><span>300</span></li>
-        <li class="progress-item"><span>8</span><span>300</span></li>
-        <li class="progress-item"><span>9</span><span>300</span></li>
-        <li class="progress-item"><span>10</span><span>1000</span></li>
-      </ol>
+      <!-- ===== Question screen ===== -->
+      <section id="question-screen" hidden>
 
 
-
-      <!-- the current question and its options -->
-       <p class="question-info">(50 pontos + bônus)</p>
-      <fieldset class="question">
-        <legend class="question-text">Qual é o menor país do mundo em área territorial?</legend>
-
-        <label class="option">
-          <input type="radio" name="answer" value="a">
-          <span>a) Mônaco</span>
-        </label>
-        <label class="option">
-          <input type="radio" name="answer" value="b">
-          <span>b) Malta</span>
-        </label>
-        <label class="option">
-          <input type="radio" name="answer" value="c">
-          <span>c) Vaticano</span>
-        </label>
-        <label class="option">
-          <input type="radio" name="answer" value="d">
-          <span>d) San Marino</span>
-        </label>
-      </fieldset>
-
-
-
-      <!-- help buttons on the left, answer button on the right -->
-      <footer class="actions">
-        <div class="helps">
-          <span class="helps-label">Ajudas:</span>
-          <button type="button" class="help-button">meio a meio</button>
-          <button type="button" class="help-button">pular</button>
-          <button type="button" class="help-button">passe livre</button>
+        <!-- player's name and score -->
+        <div class="player-info">
+          <p>Nome: <span class="field" id="player-name">teste da silva</span></p>
+          <p>Pontos: <span class="field" id="player-score">10000</span></p>
         </div>
-        <button type="button" class="answer-button">Responder</button>
-      </footer>
+
+
+
+        <!-- the 10 questions -->
+        <ol class="progress">
+          <li class="progress-item answered"><span>1</span><span>50</span></li>
+          <li class="progress-item answered"><span>2</span><span>50</span></li>
+          <li class="progress-item current"><span>3</span><span>50</span></li>
+          <li class="progress-item"><span>4</span><span>100</span></li>
+          <li class="progress-item"><span>5</span><span>100</span></li>
+          <li class="progress-item"><span>6</span><span>100</span></li>
+          <li class="progress-item"><span>7</span><span>300</span></li>
+          <li class="progress-item"><span>8</span><span>300</span></li>
+          <li class="progress-item"><span>9</span><span>300</span></li>
+          <li class="progress-item"><span>10</span><span>1000</span></li>
+        </ol>
+
+
+
+        <!-- the current question and its options -->
+        <p class="question-info">(50 pontos + bônus)</p>
+        <fieldset class="question">
+          <legend class="question-text">Qual é o menor país do mundo em área territorial?</legend>
+
+          <label class="option">
+            <input type="radio" name="answer" value="a">
+            <span>a) Mônaco</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="answer" value="b">
+            <span>b) Malta</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="answer" value="c">
+            <span>c) Vaticano</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="answer" value="d">
+            <span>d) San Marino</span>
+          </label>
+        </fieldset>
+
+
+
+        <!-- help buttons on the left, answer button on the right -->
+        <footer class="actions">
+          <div class="helps">
+            <span class="helps-label">Ajudas:</span>
+            <button type="button" class="help-button">meio a meio</button>
+            <button type="button" class="help-button">pular</button>
+            <button type="button" class="help-button">passe livre</button>
+          </div>
+          <button type="button" class="answer-button">Responder</button>
+        </footer>
+      </section>
 
     </main>
 
   </div>
 
+  <script src="script.js"></script>
 </body>
 </html>
