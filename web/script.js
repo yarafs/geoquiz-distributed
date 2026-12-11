@@ -1,23 +1,23 @@
-// How long "Ver top 10" / "Voltar" stay disabled after a screen change, to avoid double clicks
+// time the buttons stay disabled after changing screens (avoids double clicks)
 const NAV_DELAY_MS = 500;
 
-// ===== Screens =====
+// --- SCREENS ---
 const startScreen = document.getElementById('start-screen');
 const questionScreen = document.getElementById('question-screen');
 
-// ===== Start screen elements =====
+// --- START SCREEN ---
 const startForm = document.getElementById('start-form');
 const nicknameInput = document.getElementById('nickname-input');
 const startError = document.getElementById('start-error');
 const rankingButton = document.getElementById('ranking-button');
 
-// ===== Ranking screen elements =====
+// --- RANKING SCREEN ---
 const rankingScreen = document.getElementById('ranking-screen');
 const rankingList = document.getElementById('ranking-list');
 const rankingEmpty = document.getElementById('ranking-empty');
 const rankingBackButton = document.getElementById('ranking-back-button');
 
-// ===== Question screen elements =====
+// --- QUESTION SCREEN ---
 const resultBanner = document.getElementById('result-banner');
 const playerName = document.getElementById('player-name');
 const playerScore = document.getElementById('player-score');
@@ -29,42 +29,63 @@ const questionActions = document.getElementById('question-actions');
 const answerButton = document.getElementById('answer-button');
 const helpButtons = document.querySelectorAll('.help-button[data-help]');
 
-// ===== End of game elements =====
+// --- WINNER SCREEN ---
+const winnerScreen = document.getElementById('winner-screen');
+const winnerTitle = document.getElementById('winner-title');
+const winnerScore = document.getElementById('winner-score');
+const winnerError = document.getElementById('winner-error');
+const winnerRankingButton = document.getElementById('winner-ranking-button');
+const winnerPlayAgainButton = document.getElementById(
+  'winner-play-again-button',
+);
+const confetti = document.getElementById('confetti');
+
+// --- CONFETTI SETTINGS ---
+const CONFETTI_COUNT = 70;
+const CONFETTI_COLORS = [
+  '#f2c14e',
+  '#ffffff',
+  '#4caf72',
+  '#e2725b',
+  '#8fc1ec',
+  '#c792ea',
+];
+
+// how long the final score takes to count up
+const SCORE_COUNT_MS = 800;
+
+// --- GAME OVER ---
 const gameOver = document.getElementById('game-over');
 const gameOverText = document.getElementById('game-over-text');
 const playAgainButton = document.getElementById('play-again-button');
 
-// The game id only comes in the first response (POST /jogos), so we keep it here
+// only comes in the first response (POST /jogos), so we keep it here
 let gameId = null;
 
-// The question on the screen right now (used to show the correct answer later)
+// question on the screen right now (used to show the correct answer later)
 let currentQuestion = null;
 
-// Which helps can still be used (sent by the server with every question)
+// which helps can still be used (comes with every question)
 let availableHelps = null;
 
-// Fills the question screen with the data that came from the server
+// fills the question screen with what came from the server
 function showQuestion(game) {
   const question = game.pergunta;
   currentQuestion = question;
 
-  // Player name and score
-  // textContent (and not innerHTML) so a nickname is always shown as plain text
   playerName.textContent = game.jogador;
   playerScore.textContent = game.pontuacao;
 
-  // Progress strip: questions before the current one are "answered"
+  // questions before the current one are "answered"
   progressItems.forEach(function (item, index) {
     const questionNumber = index + 1;
     item.classList.toggle('answered', questionNumber < question.ordem);
     item.classList.toggle('current', questionNumber === question.ordem);
   });
 
-  // The question itself
   questionText.textContent = question.enunciado;
 
-  // The 4 options: the HTML already has 4 labels, we only change their text.
-  // After "meio a meio" the server sends only 2 options, so the missing ones are hidden
+  // the 4 answers are already in the HTML, we only change the text
   const letters = ['a', 'b', 'c', 'd'];
   optionLabels.forEach(function (label, index) {
     const letter = letters[index];
@@ -80,32 +101,29 @@ function showQuestion(game) {
     text.textContent = `${letter}) ${optionText}`;
   });
 
-  // Help buttons: the server says which helps can still be used
   availableHelps = game.ajudas;
   updateHelpButtons();
 
-  // Clean what was left from the previous question
+  // clean what was left from the previous question
   questionError.textContent = '';
   questionActions.hidden = false;
   gameOver.hidden = true;
 
-  // Swap screens
   startScreen.hidden = true;
   questionScreen.hidden = false;
 }
 
-// Turns each help button on or off, according to availableHelps
 function updateHelpButtons() {
   helpButtons.forEach(function (button) {
     button.disabled = !availableHelps[button.dataset.help];
   });
 }
 
-// After a wrong answer: marks the options like a corrected exam
+// marks the options
 function showCorrection(chosenLetter, correctLetter) {
   optionLabels.forEach(function (label) {
     const radio = label.querySelector('input');
-    radio.disabled = true; // the game is over, no more choosing
+    radio.disabled = true; // game is over, no more choosing :(
 
     if (radio.value === correctLetter) {
       label.classList.add('correct');
@@ -115,7 +133,7 @@ function showCorrection(chosenLetter, correctLetter) {
   });
 }
 
-// Shows the end of the game: hides "Ajudas" + "Responder" and shows the message
+// hides the footer and shows the end of game message
 function showGameOver(message) {
   resultBanner.hidden = true;
   questionActions.hidden = true;
@@ -123,14 +141,14 @@ function showGameOver(message) {
   gameOver.hidden = false;
 }
 
-// Runs when the player clicks "Começar" (or presses Enter in the name field)
+// START BUTTON
 startForm.addEventListener('submit', async function (event) {
-  // A form normally reloads the page when submitted; this stops that
+  // stops the form from reloading the page
   event.preventDefault();
   startError.textContent = '';
 
   try {
-    // Ask the server (through the load balancer) to create a new game
+    // create a new game
     const response = await fetch('/jogos', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -138,7 +156,7 @@ startForm.addEventListener('submit', async function (event) {
     });
     const data = await response.json();
 
-    // 201 = game created; anything else comes with an error message (e.g. 409, name already used)
+    // 201 = created, anything else comes with an error
     if (response.status !== 201) {
       startError.textContent = data.erro || 'Não foi possível começar o jogo.';
       return;
@@ -148,14 +166,14 @@ startForm.addEventListener('submit', async function (event) {
     resultBanner.hidden = true;
     showQuestion(data);
   } catch (error) {
-    // The server could not be reached at all (system not running, network down...)
+    // server not reached at all (system off, network down etc)
     startError.textContent = 'Não foi possível conectar ao servidor.';
   }
 });
 
-// Runs when the player clicks "Responder"
+// ANSWER BUTTON
 answerButton.addEventListener('click', async function () {
-  // Which option is checked? (null if none)
+  // null if nothing is checked
   const checked = document.querySelector(
     '#question-options input[name="answer"]:checked',
   );
@@ -165,7 +183,7 @@ answerButton.addEventListener('click', async function () {
   }
   questionError.textContent = '';
 
-  // Disable the button while waiting, so a double click doesn't send twice
+  // disabled while waiting, so a double click doesn't send twice
   answerButton.disabled = true;
 
   try {
@@ -189,7 +207,7 @@ answerButton.addEventListener('click', async function () {
     const correctText = currentQuestion.alternativas[correctLetter];
 
     if (!result.acertou) {
-      // Wrong answer: game over, show the correction on the sheet
+      // wrong answer: game over, show the correction
       showCorrection(checked.value, correctLetter);
       showGameOver(
         `Resposta errada. Fim de jogo com ${result.pontuacao} pontos.`,
@@ -198,14 +216,12 @@ answerButton.addEventListener('click', async function () {
     }
 
     if (result.status === 'vencedor') {
-      // Correct answer on the final question
-      showGameOver(
-        `Parabéns, você acertou todas as perguntas! Pontuação final: ${result.pontuacao}.`,
-      );
+      // right answer on the last question
+      showWinner(result.jogador, result.pontuacao);
       return;
     }
 
-    // Correct answer: next question right away, with the green line on top
+    // right answer: next question with the green line on top
     const basePoints = result.pontos_obtidos - result.bonus;
     const answeredNumber = currentQuestion.ordem;
     showQuestion(result);
@@ -216,18 +232,17 @@ answerButton.addEventListener('click', async function () {
   } catch (error) {
     questionError.textContent = 'Não foi possível conectar ao servidor.';
   } finally {
-    // Runs in every case above (even after "return"), so the button always comes back
     answerButton.disabled = false;
   }
 });
 
-// Runs when the player clicks one of the help buttons
+// help buttons
 helpButtons.forEach(function (button) {
   button.addEventListener('click', async function () {
     const help = button.dataset.help; // "meio_a_meio", "pulo" or "passe_livre"
     questionError.textContent = '';
 
-    // Disable all help buttons while waiting, so nothing is sent twice
+    // all disabled while waiting, so nothing is sent twice
     helpButtons.forEach(function (b) {
       b.disabled = true;
     });
@@ -243,11 +258,11 @@ helpButtons.forEach(function (button) {
       if (response.status !== 200) {
         questionError.textContent =
           result.erro || 'Não foi possível usar a ajuda.';
-        updateHelpButtons(); // nothing changed, so the buttons go back to how they were
+        updateHelpButtons(); // nothing changed, buttons go back to how they were
         return;
       }
 
-      // Message for each help (written before showQuestion, which replaces currentQuestion)
+      // message for each help (before showQuestion, which replaces currentQuestion)
       let message = '';
       if (help === 'meio_a_meio') {
         message = 'Meio a meio: duas alternativas erradas foram eliminadas.';
@@ -260,7 +275,7 @@ helpButtons.forEach(function (button) {
           `+${result.pontos_obtidos} pontos (sem bônus de tempo)`;
       }
 
-      // The server sends the question to show now (same, changed or next one)
+      // the server sends the question to show (same, changed or next)
       showQuestion(result);
       resultBanner.textContent = message;
       resultBanner.hidden = false;
@@ -271,7 +286,74 @@ helpButtons.forEach(function (button) {
   });
 });
 
-// Disables a button for NAV_DELAY_MS, so a double click can't press it right after a screen change
+function randomBetween(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+// each piece gets its own slice of the width, so no side is left empty
+function startConfetti() {
+  confetti.replaceChildren();
+
+  for (let i = 0; i < CONFETTI_COUNT; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+
+    const slice = 100 / CONFETTI_COUNT;
+    piece.style.left = `${i * slice + randomBetween(0, slice)}%`;
+    piece.style.backgroundColor = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+
+    // 3 shapes: dot, strip and rectangle
+    if (i % 3 === 0) {
+      piece.style.width = '9px';
+      piece.style.height = '9px';
+      piece.style.borderRadius = '50%';
+    } else if (i % 3 === 1) {
+      piece.style.width = '6px';
+      piece.style.height = '14px';
+    } else {
+      piece.style.width = '10px';
+      piece.style.height = '16px';
+    }
+
+    // different delays and speeds, so they don't fall together
+    piece.style.animationDelay = `${randomBetween(0, 3.5)}s`;
+    piece.style.animationDuration = `${randomBetween(3, 5)}s`;
+
+    confetti.append(piece);
+  }
+}
+
+function stopConfetti() {
+  confetti.replaceChildren();
+}
+
+// counts from 0 up to finalValue in SCORE_COUNT_MS
+function countUp(element, finalValue) {
+  const startTime = performance.now();
+
+  function step(now) {
+    const progress = Math.min((now - startTime) / SCORE_COUNT_MS, 1);
+    // 3760 is written as "3.760"
+    element.textContent = Math.round(finalValue * progress).toLocaleString(
+      'pt-BR',
+    );
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+function showWinner(name, score) {
+  winnerTitle.textContent = `Parabéns, ${name}!`;
+  winnerError.textContent = '';
+  questionScreen.hidden = true;
+  winnerScreen.hidden = false;
+  startConfetti();
+  countUp(winnerScore, score);
+}
+
+// disables the button for NAV_DELAY_MS after a screen change
 function lockButtonForAMoment(button) {
   button.disabled = true;
   setTimeout(function () {
@@ -279,14 +361,12 @@ function lockButtonForAMoment(button) {
   }, NAV_DELAY_MS);
 }
 
-// Fills the ranking list with the players that came from the server
 function showRanking(players) {
-  // Remove the rows from the last time the ranking was opened
+  // clear the rows from last time
   rankingList.replaceChildren();
 
   players.forEach(function (player, index) {
-    // Each row is built with createElement + textContent (no innerHTML),
-    // so a nickname can never be read as HTML
+    // createElement + textContent
     const row = document.createElement('li');
     row.className = 'ranking-item';
 
@@ -306,49 +386,65 @@ function showRanking(players) {
     rankingList.append(row);
   });
 
-  // Nobody won yet: show the message instead of an empty list
+  // nobody won yet: message instead of an empty list
   rankingEmpty.hidden = players.length > 0;
 }
 
-// "Ver top 10": asks the server for the ranking and opens the ranking screen
-rankingButton.addEventListener('click', async function () {
-  startError.textContent = '';
-  rankingButton.disabled = true;
+// used by top 10 on the start and winner screens
+// button = the one clicked; errorElement = where the error shows up
+async function openRanking(button, errorElement) {
+  errorElement.textContent = '';
+  button.disabled = true;
 
   try {
     const response = await fetch('/ranking');
     const data = await response.json();
 
     if (response.status !== 200) {
-      startError.textContent =
+      errorElement.textContent =
         data.erro || 'Não foi possível carregar o ranking.';
       return;
     }
 
     showRanking(data.ranking);
+    stopConfetti();
     startScreen.hidden = true;
+    winnerScreen.hidden = true;
     rankingScreen.hidden = false;
-    lockButtonForAMoment(rankingBackButton); // "Voltar" waits before it can be clicked
+    lockButtonForAMoment(rankingBackButton);
   } catch (error) {
-    startError.textContent = 'Não foi possível conectar ao servidor.';
+    errorElement.textContent = 'Não foi possível conectar ao servidor.';
   } finally {
-    rankingButton.disabled = false;
+    button.disabled = false;
   }
+}
+
+rankingButton.addEventListener('click', function () {
+  openRanking(rankingButton, startError);
 });
 
-// "Voltar": from the ranking back to the start screen
+winnerRankingButton.addEventListener('click', function () {
+  openRanking(winnerRankingButton, winnerError);
+});
+
+// BACK BUTTON
 rankingBackButton.addEventListener('click', function () {
   rankingScreen.hidden = true;
   startScreen.hidden = false;
-  lockButtonForAMoment(rankingButton); // "Ver top 10" waits before it can be clicked again
+  lockButtonForAMoment(rankingButton);
 });
 
-// "Jogar novamente": back to the start screen with an empty name field
-playAgainButton.addEventListener('click', function () {
+// PLAY AGAIN BUTTON on the game over screen and the winner screen
+function goToStart() {
   gameId = null;
   currentQuestion = null;
   nicknameInput.value = '';
+  stopConfetti();
   questionScreen.hidden = true;
+  winnerScreen.hidden = true;
   startScreen.hidden = false;
   nicknameInput.focus();
-});
+}
+
+playAgainButton.addEventListener('click', goToStart);
+winnerPlayAgainButton.addEventListener('click', goToStart);

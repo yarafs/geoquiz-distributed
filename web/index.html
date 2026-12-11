@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
+
 <body>
 
   <div class="card">
@@ -20,22 +21,20 @@
     </header>
 
 
-
     <main>
 
-      <!-- ===== Start screen: the player types a nickname ===== -->
+      <!-- START SCREEN -->
       <section id="start-screen" class="start">
         <p class="start-intro">
           10 perguntas de geografia, das mais fáceis até as mais difíceis. Responda rápido para ganhar bônus. Um erro e o jogo acaba.
         </p>
 
-        <!-- form: pressing Enter inside the input also submits -->
         <form id="start-form" class="start-form">
           <label for="nickname-input">Nome:</label>
           <input id="nickname-input" class="field-input" type="text" minlength="3" maxlength="20" autocomplete="off" required>
           <p class="start-hint">de 3 a 20 caracteres</p>
 
-          <!-- error message from the server (name already used); empty until there is an error -->
+          <!-- error message from the server (name already used, too short/long) -->
           <p id="start-error" class="start-error" role="alert"></p>
 
           <div class="start-actions">
@@ -46,15 +45,13 @@
       </section>
 
 
-
-      <!-- ===== Ranking screen: the 10 best scores ===== -->
+      <!-- TOP 10 SCREEN -->
       <section id="ranking-screen" hidden>
         <h2 class="ranking-title">Top 10 pontuações</h2>
-        <p class="ranking-hint">Só entram aqui os jogadores que acertaram todas as perguntas.</p>
+        <p class="ranking-hint">Apenas os jogadores que acertaram todas as perguntas.</p>
 
         <!-- filled by script.js with the list that comes from the server -->
         <ol id="ranking-list" class="ranking-list"></ol>
-
         <p id="ranking-empty" class="ranking-empty" hidden>Ninguém venceu ainda. Seja o primeiro!</p>
 
         <div class="start-actions">
@@ -64,20 +61,17 @@
 
 
 
-      <!-- ===== Question screen ===== -->
+      <!-- QUESTION SCREEN -->
       <section id="question-screen" hidden>
 
-        <!-- green line shown after a correct answer (empty and hidden until then) -->
+        <!-- green line only shown after a correct answer -->
         <p id="result-banner" class="result-banner" role="status" hidden></p>
-
 
         <!-- player's name and score -->
         <div class="player-info">
           <p>Nome: <span class="field" id="player-name">teste da silva</span></p>
           <p>Pontos: <span class="field" id="player-score">10000</span></p>
         </div>
-
-
 
         <!-- the 10 questions -->
         <ol class="progress" id="progress">
@@ -93,40 +87,38 @@
           <li class="progress-item"><span>10</span><span>1000</span></li>
         </ol>
 
-
-
         <!-- the current question and its options -->
         <fieldset class="question" id="question-options">
-          <legend class="question-text" id="question-text">Qual é o menor país do mundo em área territorial?</legend>
+          <legend class="question-text" id="question-text"></legend>
 
           <label class="option">
             <input type="radio" name="answer" value="a">
-            <span>a) Mônaco</span>
+            <span></span>
           </label>
           <label class="option">
             <input type="radio" name="answer" value="b">
-            <span>b) Malta</span>
+            <span></span>
           </label>
           <label class="option">
             <input type="radio" name="answer" value="c">
-            <span>c) Vaticano</span>
+            <span></span>
           </label>
           <label class="option">
             <input type="radio" name="answer" value="d">
-            <span>d) San Marino</span>
+            <span></span>
           </label>
         </fieldset>
 
-        <!-- message when the player clicks "Responder" without choosing an option -->
+        <!-- message when the player answers without choosing an option -->
         <p id="question-error" class="question-error" role="alert"></p>
 
 
 
-        <!-- help buttons on the left, answer button on the right -->
+        <!-- FOOTER (HELP BUTTONS AND ANSWER BUTTON) -->
         <footer class="actions" id="question-actions">
           <div class="helps">
             <span class="helps-label">Ajudas:</span>
-            <!-- data-help = the name the server expects for each help -->
+
             <button type="button" class="help-button" data-help="meio_a_meio">meio a meio</button>
             <button type="button" class="help-button" data-help="pulo">pular</button>
             <button type="button" class="help-button" data-help="passe_livre">passe livre</button>
@@ -141,9 +133,28 @@
         </div>
       </section>
 
-    </main>
 
+      <!-- WINNER SCREEN -->
+      <section id="winner-screen" hidden>
+        <h2 class="winner-title" id="winner-title">Parabéns!</h2>
+        <p class="winner-subtitle">Você acertou as 10 perguntas.</p>
+
+        <p class="winner-label">Pontuação final</p>
+
+        <!-- counts up from 0 to the final score (script.js) -->
+        <p class="winner-score" id="winner-score">0</p>
+        <p id="winner-error" class="question-error" role="alert"></p>
+
+        <div class="start-actions">
+          <button type="button" class="help-button nav-button" id="winner-ranking-button">Ver top 10</button>
+          <button type="button" class="answer-button" id="winner-play-again-button">Jogar novamente</button>
+        </div>
+      </section>
+
+    </main>
   </div>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
 
   <script src="script.js"></script>
 </body>
