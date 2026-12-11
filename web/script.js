@@ -1,11 +1,5 @@
-// ===== Game rules shown on the page (same values as config.py) =====
-const LEVEL_NAMES = {
-  facil: 'fácil',
-  medio: 'médio',
-  dificil: 'difícil',
-  final: 'final',
-};
-const LEVEL_POINTS = { facil: 50, medio: 100, dificil: 300, final: 1000 };
+// How long "Ver top 10" / "Voltar" stay disabled after a screen change, to avoid double clicks
+const NAV_DELAY_MS = 500;
 
 // ===== Screens =====
 const startScreen = document.getElementById('start-screen');
@@ -28,7 +22,6 @@ const resultBanner = document.getElementById('result-banner');
 const playerName = document.getElementById('player-name');
 const playerScore = document.getElementById('player-score');
 const progressItems = document.querySelectorAll('#progress .progress-item');
-const questionInfo = document.getElementById('question-info');
 const questionText = document.getElementById('question-text');
 const optionLabels = document.querySelectorAll('#question-options .option');
 const questionError = document.getElementById('question-error');
@@ -67,10 +60,7 @@ function showQuestion(game) {
     item.classList.toggle('current', questionNumber === question.ordem);
   });
 
-  // Small grey line and the question itself
-  const levelName = LEVEL_NAMES[question.nivel];
-  const levelPoints = LEVEL_POINTS[question.nivel];
-  questionInfo.textContent = `${question.ordem}. (${levelName}, ${levelPoints} pontos + bônus)`;
+  // The question itself
   questionText.textContent = question.enunciado;
 
   // The 4 options: the HTML already has 4 labels, we only change their text.
@@ -281,6 +271,14 @@ helpButtons.forEach(function (button) {
   });
 });
 
+// Disables a button for NAV_DELAY_MS, so a double click can't press it right after a screen change
+function lockButtonForAMoment(button) {
+  button.disabled = true;
+  setTimeout(function () {
+    button.disabled = false;
+  }, NAV_DELAY_MS);
+}
+
 // Fills the ranking list with the players that came from the server
 function showRanking(players) {
   // Remove the rows from the last time the ranking was opened
@@ -330,6 +328,7 @@ rankingButton.addEventListener('click', async function () {
     showRanking(data.ranking);
     startScreen.hidden = true;
     rankingScreen.hidden = false;
+    lockButtonForAMoment(rankingBackButton); // "Voltar" waits before it can be clicked
   } catch (error) {
     startError.textContent = 'Não foi possível conectar ao servidor.';
   } finally {
@@ -341,6 +340,7 @@ rankingButton.addEventListener('click', async function () {
 rankingBackButton.addEventListener('click', function () {
   rankingScreen.hidden = true;
   startScreen.hidden = false;
+  lockButtonForAMoment(rankingButton); // "Ver top 10" waits before it can be clicked again
 });
 
 // "Jogar novamente": back to the start screen with an empty name field
