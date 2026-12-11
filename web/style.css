@@ -22,6 +22,12 @@
   box-sizing: border-box;
 }
 
+/* Elements with the "hidden" attribute are always hidden,
+   even if a class below gives them display: flex */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   padding: 32px 16px;
@@ -339,4 +345,79 @@ button {
 
 .start-error:empty {
   display: none;
+}
+
+
+/* ==========================================================================
+   10. Answer result
+   ========================================================================== */
+
+/* Green line at the top of the next question after a correct answer */
+.result-banner {
+  margin: 20px 0 0;
+  padding: 10px 14px;
+  background-color: #e3f1e6;
+  color: #175c2f;
+  font-size: 16px;
+}
+
+/* "Choose an option" message */
+.question-error {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: #a12a2a;
+}
+
+.question-error:empty {
+  display: none;
+}
+
+/* Correction after a wrong answer, like a corrected exam */
+.option.correct {
+  background-color: #e3f1e6;
+  color: #175c2f;
+  font-weight: 600;
+}
+
+.option.wrong {
+  background-color: #f8e3e1;
+  color: #8f1f1f;
+}
+
+.option.wrong span {
+  text-decoration: line-through;
+}
+
+/* Small note at the end of the corrected rows */
+.option.correct::after,
+.option.wrong::after {
+  margin-left: auto;
+  padding-right: 12px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.option.correct::after {
+  content: "resposta certa";
+}
+
+.option.wrong::after {
+  content: "sua resposta";
+}
+
+/* End of the game: message on the left, "Jogar novamente" on the right */
+.game-over {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 2px solid var(--color-text);
+}
+
+.game-over-text {
+  margin: 0;
+  font-size: 18px;
 }

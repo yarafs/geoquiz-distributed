@@ -17,19 +17,32 @@ const nicknameInput = document.getElementById('nickname-input');
 const startError = document.getElementById('start-error');
 
 // ===== Question screen elements =====
+const resultBanner = document.getElementById('result-banner');
 const playerName = document.getElementById('player-name');
 const playerScore = document.getElementById('player-score');
 const progressItems = document.querySelectorAll('#progress .progress-item');
 const questionInfo = document.getElementById('question-info');
 const questionText = document.getElementById('question-text');
 const optionLabels = document.querySelectorAll('#question-options .option');
+const questionError = document.getElementById('question-error');
+const questionActions = document.getElementById('question-actions');
+const answerButton = document.getElementById('answer-button');
 
-// The game the player is in (filled after the server creates it)
-let currentGame = null;
+// ===== End of game elements =====
+const gameOver = document.getElementById('game-over');
+const gameOverText = document.getElementById('game-over-text');
+const playAgainButton = document.getElementById('play-again-button');
+
+// The game id only comes in the first response (POST /jogos), so we keep it here
+let gameId = null;
+
+// The question on the screen right now (used to show the correct answer later)
+let currentQuestion = null;
 
 // Fills the question screen with the data that came from the server
 function showQuestion(game) {
   const question = game.pergunta;
+  currentQuestion = question;
 
   // Player name and score
   // textContent (and not innerHTML) so a nickname is always shown as plain text
@@ -58,12 +71,41 @@ function showQuestion(game) {
 
     radio.value = letter;
     radio.checked = false;
+    radio.disabled = false;
+    label.classList.remove('correct', 'wrong');
     text.textContent = `${letter}) ${question.alternativas[letter]}`;
   });
+
+  // Clean what was left from the previous question
+  questionError.textContent = '';
+  questionActions.hidden = false;
+  gameOver.hidden = true;
 
   // Swap screens
   startScreen.hidden = true;
   questionScreen.hidden = false;
+}
+
+// After a wrong answer: marks the options like a corrected exam
+function showCorrection(chosenLetter, correctLetter) {
+  optionLabels.forEach(function (label) {
+    const radio = label.querySelector('input');
+    radio.disabled = true; // the game is over, no more choosing
+
+    if (radio.value === correctLetter) {
+      label.classList.add('correct');
+    } else if (radio.value === chosenLetter) {
+      label.classList.add('wrong');
+    }
+  });
+}
+
+// Shows the end of the game: hides "Ajudas" + "Responder" and shows the message
+function showGameOver(message) {
+  resultBanner.hidden = true;
+  questionActions.hidden = true;
+  gameOverText.textContent = message;
+  gameOver.hidden = false;
 }
 
 // Runs when the player clicks "Começar" (or presses Enter in the name field)
@@ -87,10 +129,89 @@ startForm.addEventListener('submit', async function (event) {
       return;
     }
 
-    currentGame = data;
-    showQuestion(currentGame);
+    gameId = data.partida_id;
+    resultBanner.hidden = true;
+    showQuestion(data);
   } catch (error) {
     // The server could not be reached at all (system not running, network down...)
     startError.textContent = 'Não foi possível conectar ao servidor.';
   }
+});
+
+// Runs when the player clicks "Responder"
+answerButton.addEventListener('click', async function () {
+  // Which option is checked? (null if none)
+  const checked = document.querySelector(
+    '#question-options input[name="answer"]:checked',
+  );
+  if (!checked) {
+    questionError.textContent = 'Escolha uma alternativa antes de responder.';
+    return;
+  }
+  questionError.textContent = '';
+
+  // Disable the button while waiting, so a double click doesn't send twice
+  answerButton.disabled = true;
+
+  try {
+    const response = await fetch(`/jogos/${gameId}/resposta`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ordem: currentQuestion.ordem,
+        alternativa: checked.value,
+      }),
+    });
+    const result = await response.json();
+
+    if (response.status !== 200) {
+      questionError.textContent =
+        result.erro || 'Não foi possível enviar a resposta.';
+      return;
+    }
+
+    const correctLetter = result.correta;
+    const correctText = currentQuestion.alternativas[correctLetter];
+
+    if (!result.acertou) {
+      // Wrong answer: game over, show the correction on the sheet
+      showCorrection(checked.value, correctLetter);
+      showGameOver(
+        `Resposta errada. Fim de jogo com ${result.pontuacao} pontos.`,
+      );
+      return;
+    }
+
+    if (result.status === 'vencedor') {
+      // Correct answer on the final question
+      showGameOver(
+        `Parabéns, você acertou todas as perguntas! Pontuação final: ${result.pontuacao}.`,
+      );
+      return;
+    }
+
+    // Correct answer: next question right away, with the green line on top
+    const basePoints = result.pontos_obtidos - result.bonus;
+    const answeredNumber = currentQuestion.ordem;
+    showQuestion(result);
+    resultBanner.textContent =
+      `Resposta correta! A pergunta ${answeredNumber} era ${correctLetter}) ${correctText}. ` +
+      `+${result.pontos_obtidos} pontos (${basePoints} + ${result.bonus} de bônus)`;
+    resultBanner.hidden = false;
+  } catch (error) {
+    questionError.textContent = 'Não foi possível conectar ao servidor.';
+  } finally {
+    // Runs in every case above (even after "return"), so the button always comes back
+    answerButton.disabled = false;
+  }
+});
+
+// "Jogar novamente": back to the start screen with an empty name field
+playAgainButton.addEventListener('click', function () {
+  gameId = null;
+  currentQuestion = null;
+  nicknameInput.value = '';
+  questionScreen.hidden = true;
+  startScreen.hidden = false;
+  nicknameInput.focus();
 });

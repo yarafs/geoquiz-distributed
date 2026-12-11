@@ -50,6 +50,9 @@
       <!-- ===== Question screen ===== -->
       <section id="question-screen" hidden>
 
+        <!-- green line shown after a correct answer (empty and hidden until then) -->
+        <p id="result-banner" class="result-banner" role="status" hidden></p>
+
 
         <!-- player's name and score -->
         <div class="player-info">
@@ -98,18 +101,27 @@
           </label>
         </fieldset>
 
+        <!-- message when the player clicks "Responder" without choosing an option -->
+        <p id="question-error" class="question-error" role="alert"></p>
+
 
 
         <!-- help buttons on the left, answer button on the right -->
-        <footer class="actions">
+        <footer class="actions" id="question-actions">
           <div class="helps">
             <span class="helps-label">Ajudas:</span>
             <button type="button" class="help-button">meio a meio</button>
             <button type="button" class="help-button">pular</button>
             <button type="button" class="help-button">passe livre</button>
           </div>
-          <button type="button" class="answer-button">Responder</button>
+          <button type="button" class="answer-button" id="answer-button">Responder</button>
         </footer>
+
+        <!-- shown instead of the footer when the game ends -->
+        <div id="game-over" class="game-over" hidden>
+          <p id="game-over-text" class="game-over-text"></p>
+          <button type="button" class="answer-button" id="play-again-button">Jogar novamente</button>
+        </div>
       </section>
 
     </main>
