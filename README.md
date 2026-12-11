@@ -1,8 +1,8 @@
 # GeoQuiz Distributed
 
-![GeoQuiz screenshot](web/images/screenshot.png)
+<img src="web/images/screenshot.png" alt="GeoQuiz screenshot" width="75%">
 
-A geography quiz game inspired by the Brazilian TV show *Show do Milhão*, built as a distributed system in Python.
+A geography quiz game inspired by the Brazilian TV show _Show do Milhão_, built as a distributed system in Python.
 
 Answer 10 multiple-choice questions, from easy to final, and use three lifelines along the way: **50/50**, **skip** and **free pass**. Faster answers earn bonus points, and one wrong answer ends the game.
 
@@ -19,12 +19,21 @@ Behind the game there is a small distributed system:
 
 Requires **Python 3.12+**.
 
+Install the dependencies (only the first time):
+
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+```
+
+Start the system:
+
+```bash
 python iniciar_servicos.py
 ```
 
-Then, in another terminal:
+The game opens in your browser at `http://localhost:8000`.
+
+To play in the terminal instead, run in another terminal:
 
 ```bash
 python -m cliente.cliente
