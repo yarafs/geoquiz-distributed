@@ -39,10 +39,27 @@
           <p id="start-error" class="start-error" role="alert"></p>
 
           <div class="start-actions">
-            <button type="button" class="help-button">Ver top 10</button>
+            <button type="button" class="help-button" id="ranking-button">Ver top 10</button>
             <button type="submit" class="answer-button">Começar</button>
           </div>
         </form>
+      </section>
+
+
+
+      <!-- ===== Ranking screen: the 10 best scores ===== -->
+      <section id="ranking-screen" hidden>
+        <h2 class="ranking-title">Top 10 pontuações</h2>
+        <p class="ranking-hint">Só entram aqui os jogadores que acertaram todas as perguntas.</p>
+
+        <!-- filled by script.js with the list that comes from the server -->
+        <ol id="ranking-list" class="ranking-list"></ol>
+
+        <p id="ranking-empty" class="ranking-empty" hidden>Ninguém venceu ainda. Seja o primeiro!</p>
+
+        <div class="start-actions">
+          <button type="button" class="help-button" id="ranking-back-button">Voltar</button>
+        </div>
       </section>
 
 
@@ -110,9 +127,10 @@
         <footer class="actions" id="question-actions">
           <div class="helps">
             <span class="helps-label">Ajudas:</span>
-            <button type="button" class="help-button">meio a meio</button>
-            <button type="button" class="help-button">pular</button>
-            <button type="button" class="help-button">passe livre</button>
+            <!-- data-help = the name the server expects for each help -->
+            <button type="button" class="help-button" data-help="meio_a_meio">meio a meio</button>
+            <button type="button" class="help-button" data-help="pulo">pular</button>
+            <button type="button" class="help-button" data-help="passe_livre">passe livre</button>
           </div>
           <button type="button" class="answer-button" id="answer-button">Responder</button>
         </footer>

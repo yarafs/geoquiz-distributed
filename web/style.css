@@ -265,6 +265,18 @@ button {
   width: 100%;
 }
 
+/* Help already used (or not allowed on this question): crossed out, no hover effect */
+.help-button:disabled {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-light);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.help-button:disabled::after {
+  width: 0;
+}
+
 /* Answer button: simple lighter hover */
 .answer-button {
   padding: 12px 24px;
@@ -420,4 +432,59 @@ button {
 .game-over-text {
   margin: 0;
   font-size: 18px;
+}
+
+
+/* ==========================================================================
+   11. Ranking screen
+   ========================================================================== */
+
+.ranking-title {
+  margin: 24px 0 0;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.ranking-hint {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+/* The list of players (the position number is written by the script) */
+.ranking-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One row: position | name | score */
+.ranking-item {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.ranking-position {
+  color: var(--color-text-secondary);
+}
+
+/* Long names are cut with "..." instead of breaking the row */
+.ranking-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-score {
+  font-weight: 600;
+}
+
+.ranking-empty {
+  margin: 20px 0 0;
+  font-style: italic;
+  color: var(--color-text-secondary);
 }
