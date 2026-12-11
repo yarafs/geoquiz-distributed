@@ -1,26 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-    
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GeoQuiz</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoQuiz</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="card">
+  <div class="card">
 
     <header class="card-header">
-        <h1>GeoQuiz</h1>
-        <a href="https://github.com/yarafs/geoquiz-distributed">ver código no GitHub</a>
+      <h1>GeoQuiz</h1>
+      <a href="https://github.com/yarafs/geoquiz-distributed">ver código no GitHub</a>
     </header>
 
 
-    
+
     <main>
 
       <!-- ===== Start screen: the player types a nickname ===== -->
@@ -32,16 +32,11 @@
         <!-- form: pressing Enter inside the input also submits -->
         <form id="start-form" class="start-form">
           <label for="nickname-input">Nome:</label>
-          <input
-            id="nickname-input"
-            class="field-input"
-            type="text"
-            minlength="3"
-            maxlength="20"
-            autocomplete="off"
-            required
-          >
+          <input id="nickname-input" class="field-input" type="text" minlength="3" maxlength="20" autocomplete="off" required>
           <p class="start-hint">de 3 a 20 caracteres</p>
+
+          <!-- error message from the server (name already used); empty until there is an error -->
+          <p id="start-error" class="start-error" role="alert"></p>
 
           <div class="start-actions">
             <button type="button" class="help-button">Ver top 10</button>
@@ -65,7 +60,7 @@
 
 
         <!-- the 10 questions -->
-        <ol class="progress">
+        <ol class="progress" id="progress">
           <li class="progress-item answered"><span>1</span><span>50</span></li>
           <li class="progress-item answered"><span>2</span><span>50</span></li>
           <li class="progress-item current"><span>3</span><span>50</span></li>
@@ -81,9 +76,9 @@
 
 
         <!-- the current question and its options -->
-        <p class="question-info">(50 pontos + bônus)</p>
-        <fieldset class="question">
-          <legend class="question-text">Qual é o menor país do mundo em área territorial?</legend>
+        <p class="question-info" id="question-info">(50 pontos + bônus)</p>
+        <fieldset class="question" id="question-options">
+          <legend class="question-text" id="question-text">Qual é o menor país do mundo em área territorial?</legend>
 
           <label class="option">
             <input type="radio" name="answer" value="a">
@@ -123,4 +118,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>

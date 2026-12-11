@@ -328,3 +328,15 @@ button {
   padding-top: 18px;
   border-top: 2px solid var(--color-text);
 }
+
+/* Error message under the name field (only visible when it has text) */
+.start-error {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 15px;
+  color: #a12a2a;
+}
+
+.start-error:empty {
+  display: none;
+}
