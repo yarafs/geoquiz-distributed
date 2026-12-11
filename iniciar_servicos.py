@@ -1,10 +1,11 @@
-"""Sobe banco + 3 servidores + balanceador na mesma máquina. Ctrl+C encerra tudo
+"""Sobe banco + 3 servidores + balanceador na mesma máquina e abre o jogo no navegador. Ctrl+C encerra tudo
 
-Uso: python iniciar_servicos.py
+Uso: python iniciar_servicos.py [--sem-navegador]
 """
 import subprocess
 import sys
 import time
+import webbrowser
 
 from banco.criar_banco import inicializar_banco
 from config import BALANCEADOR_PORTA, SERVIDOR_PORTA_BASE, SERVIDORES
@@ -21,6 +22,12 @@ def main():
         procs.append(subprocess.Popen([sys.executable, "-m", "balanceador.balanceador"]))
         print(f"\nSistema no ar. Balanceador em http://localhost:{BALANCEADOR_PORTA}"
               f"\nPara acesso externo: ngrok http {BALANCEADOR_PORTA}\nCtrl+C para encerrar.\n")
+        
+        # Abre o jogo no navegador padrão. Espera 1s antes, para o balanceador terminar de subir
+        if "--sem-navegador" not in sys.argv:
+            time.sleep(1)
+            webbrowser.open(f"http://localhost:{BALANCEADOR_PORTA}")
+
         avisados = set()
         while procs[-1].poll() is None:  # só encerra se o balanceador cair
             for p in procs[:-1]:
